@@ -29,26 +29,39 @@ st.set_page_config(page_title="Bike-Sharing Demand Prediction", page_icon="🚲"
 
 st.markdown("""
 <style>
-html, body, [class*="css"], .stMarkdown, .stMetric, h1, h2, h3, p, label {
-    font-family: "Times New Roman", Times, serif !important;
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+html, body, [class*="css"], .stMarkdown, p, label, li, td, th, span {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
 }
-.block-container {padding-top: 1.5rem; max-width: 1200px;}
-.hero {background: linear-gradient(135deg, #1E2A3A 0%, #3E6F7C 100%);
-       color: white; padding: 28px 32px; border-radius: 16px; margin-bottom: 18px;}
-.hero h1 {color: white; margin: 0; font-size: 2.3rem;}
-.hero p {color: #E5E7EB; margin: 6px 0 0 0; font-size: 1.05rem;}
-.kpi {background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 16px 18px;}
-.kpi .label {color: #9CA3AF; font-size: 0.9rem;}
-.kpi .value {font-size: 1.9rem; font-weight: 700;}
-.result {border-radius: 16px; padding: 22px 26px; color: white; margin-top: 8px;}
-.result .big {font-size: 3rem; font-weight: 700; line-height: 1.1;}
-.result .sub {font-size: 1.05rem; opacity: 0.95;}
-.gap {border-left: 4px solid #C9A243; padding: 10px 14px; margin: 10px 0;
-      background: rgba(255,255,255,0.04); border-radius: 8px;}
-.step {display: inline-block; border: 2px solid #3E6F7C; border-radius: 12px;
-       padding: 10px 14px; margin: 4px; text-align: center; min-width: 130px;}
-.step b {display: block; color: #3E6F7C; font-size: 1.1rem;}
+h1, h2, h3, h4 { font-family: "Inter", "Segoe UI", Arial, sans-serif !important; letter-spacing: -0.01em; }
+.block-container {padding-top: 1.2rem; padding-bottom: 3rem; max-width: 1180px;}
+.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.stTabs [data-baseweb="tab"] { padding: 10px 16px; border-radius: 10px 10px 0 0; font-weight: 500; }
+.stTabs [aria-selected="true"] { background: rgba(62,111,124,0.18); }
+.hero {background: linear-gradient(120deg, #17212E 0%, #2F5F6B 55%, #3E6F7C 100%);
+       color: white; padding: 34px 38px; border-radius: 22px; margin-bottom: 22px;
+       box-shadow: 0 10px 30px rgba(0,0,0,0.25);}
+.hero .badge {display: inline-block; background: rgba(201,162,67,0.18); color: #E9C96B;
+       border: 1px solid rgba(201,162,67,0.45); padding: 4px 12px; border-radius: 999px;
+       font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 12px;}
+.hero h1 {color: white; margin: 0; font-size: 2.4rem; font-weight: 700;}
+.hero p {color: #D7E3E7; margin: 8px 0 0 0; font-size: 1.05rem; line-height: 1.5;}
+.kpi {background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.10); border-radius: 16px; padding: 18px 20px; min-height: 128px;}
+.kpi .label {color: #9CA3AF; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em;}
+.kpi .value {font-size: 1.8rem; font-weight: 700; margin: 6px 0 4px 0; line-height: 1.15;}
+.kpi .note {color: #9CA3AF; font-size: 0.9rem;}
+.result {border-radius: 18px; padding: 24px 28px; color: white; margin-top: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);}
+.result .big {font-size: 3.2rem; font-weight: 700; line-height: 1.05; margin: 4px 0;}
+.result .sub {font-size: 1.02rem; opacity: 0.95;}
+.intro {color: #9CA3AF; font-size: 0.98rem; margin: -6px 0 18px 0; line-height: 1.55;}
+.gap {border-left: 4px solid #C9A243; padding: 12px 16px; margin: 10px 0;
+      background: rgba(255,255,255,0.04); border-radius: 10px; line-height: 1.5;}
+.step {display: inline-block; border: 1px solid rgba(62,111,124,0.9); border-radius: 14px;
+       padding: 12px 16px; margin: 4px; text-align: center; min-width: 140px; background: rgba(62,111,124,0.08);}
+.step b {display: block; color: #8FC1CC; font-size: 1.05rem;}
+.footer {margin-top: 36px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+         color: #7C8794; font-size: 0.85rem; text-align: center;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -128,6 +141,7 @@ tab_predict, tab_explore, tab_compare, tab_errors = st.tabs(
 # ---------- Predict ----------
 with tab_predict:
     st.subheader("Predict rentals for one hour")
+    st.markdown('<div class="intro">Pick a day, time and weather. The Random Forest model estimates how many bikes will be rented in that hour.</div>', unsafe_allow_html=True)
     st.caption("Research gap 4 (predictions not linked to operator action): each forecast comes with a suggested operator action.")
     c1, c2 = st.columns(2)
     with c1:
@@ -167,6 +181,7 @@ with tab_predict:
 # ---------- Explore ----------
 with tab_explore:
     st.subheader("When do people rent bikes?")
+    st.markdown('<div class="intro">Average rentals by hour, weekday and weather across all records. Peaks show the commuting hours.</div>', unsafe_allow_html=True)
     st.caption("Research gap 2 (errors rarely broken down): demand is shown by hour, weekday and weather, so the error analysis can be read against it.")
     by_hour = df.groupby("hr", as_index=False)[TARGET].mean()
     st.altair_chart(
@@ -207,6 +222,7 @@ with tab_explore:
 # ---------- Model comparison ----------
 with tab_compare:
     st.subheader("Three models on the same held-out test period")
+    st.markdown('<div class="intro">Each model is trained on the first 80% of hours and scored on the last 20%. Lower error is better.</div>', unsafe_allow_html=True)
     st.caption("Research gap 1 (random splits overstate accuracy): models are tested on the last 20% of hours. Research gap 3 (hard to compare): all three use the same features and test period.")
     st.markdown(
         f'<div class="result" style="background:{TEAL};">'
@@ -226,6 +242,7 @@ with tab_compare:
 # ---------- Error analysis ----------
 with tab_errors:
     st.subheader("Where does the Random Forest make its largest errors?")
+    st.markdown('<div class="intro">Average miss in bikes by hour and by weather. Use this to decide where extra rebalancing helps most.</div>', unsafe_allow_html=True)
     st.caption("Research gap 2 (errors rarely broken down): errors are shown by hour and by weather, not as one overall score.")
     c1, c2 = st.columns(2)
     with c1:
@@ -249,3 +266,8 @@ with tab_errors:
     worst = worst.assign(predicted=worst["predicted"].round(1), abs_error=worst["abs_error"].round(1))
     st.dataframe(worst, hide_index=True, width="stretch")
     st.caption("Use these hours to decide where extra rebalancing trips are most useful.")
+
+st.markdown(
+    '<div class="footer">Tiaara Gupta [ENG24CT0061] &middot; CST Department &middot; '
+    'Dayananda Sagar University, School of Engineering</div>',
+    unsafe_allow_html=True)
