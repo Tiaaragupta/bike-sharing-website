@@ -56,7 +56,8 @@ h1, h2, h3, h4 { font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
 .stTabs [data-baseweb="tab-highlight"] { display: none; }
 .stTabs [data-baseweb="tab-border"] { display: none; }
 .stTabs [data-baseweb="tab"] { padding: 9px 18px; border-radius: 10px; font-weight: 600; height: auto; }
-.stTabs [aria-selected="true"] { background: linear-gradient(120deg, #3E6F7C, #2F5F6B) !important; color: white !important; }
+.stTabs [aria-selected="true"] { background: rgba(255,255,255,0.10) !important; color: #FFFFFF !important; }
+.stTabs [data-baseweb="tab-highlight"] { background-color: transparent !important; }
 h3 { font-weight: 700 !important; margin-top: 0.4rem !important; }
 .hero {background: linear-gradient(120deg, #17212E 0%, #2F5F6B 55%, #3E6F7C 100%);
        color: white; padding: 36px 40px; border-radius: 24px; margin-bottom: 24px;
