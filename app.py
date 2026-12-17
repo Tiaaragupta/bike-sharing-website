@@ -25,6 +25,22 @@ WEEKDAYS = {0: "Sunday", 1: "Monday", 2: "Tuesday", 3: "Wednesday",
 TEAL = "#3E6F7C"
 GOLD = "#C9A243"
 
+
+def _chart_theme():
+    """Readable chart text and grid lines on the dark page."""
+    return {"config": {
+        "view": {"strokeWidth": 0},
+        "axis": {"labelColor": "#C9D1D9", "titleColor": "#9CA3AF",
+                 "gridColor": "rgba(255,255,255,0.07)", "domainColor": "rgba(255,255,255,0.18)",
+                 "tickColor": "rgba(255,255,255,0.18)"},
+        "legend": {"labelColor": "#C9D1D9", "titleColor": "#9CA3AF"},
+        "title": {"color": "#E5E7EB"},
+    }}
+
+
+alt.themes.register("bike_dark", _chart_theme)
+alt.themes.enable("bike_dark")
+
 st.set_page_config(page_title="Bike-Sharing Demand Prediction", page_icon="🚲", layout="wide")
 
 st.markdown("""
@@ -34,20 +50,30 @@ html, body, [class*="css"], .stMarkdown, p, label, li, td, th, span {
     font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
 }
 h1, h2, h3, h4 { font-family: "Inter", "Segoe UI", Arial, sans-serif !important; letter-spacing: -0.01em; }
-.block-container {padding-top: 1.2rem; padding-bottom: 3rem; max-width: 1180px;}
-.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.stTabs [data-baseweb="tab"] { padding: 10px 16px; border-radius: 10px 10px 0 0; font-weight: 500; }
-.stTabs [aria-selected="true"] { background: rgba(62,111,124,0.18); }
+.block-container {padding-top: 1.5rem; padding-bottom: 3rem; max-width: 1200px;}
+.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: none; background: rgba(255,255,255,0.05);
+       padding: 6px; border-radius: 14px; width: fit-content; margin-bottom: 8px; }
+.stTabs [data-baseweb="tab-highlight"] { display: none; }
+.stTabs [data-baseweb="tab-border"] { display: none; }
+.stTabs [data-baseweb="tab"] { padding: 9px 18px; border-radius: 10px; font-weight: 600; height: auto; }
+.stTabs [aria-selected="true"] { background: linear-gradient(120deg, #3E6F7C, #2F5F6B) !important; color: white !important; }
+h3 { font-weight: 700 !important; margin-top: 0.4rem !important; }
 .hero {background: linear-gradient(120deg, #17212E 0%, #2F5F6B 55%, #3E6F7C 100%);
-       color: white; padding: 34px 38px; border-radius: 22px; margin-bottom: 22px;
-       box-shadow: 0 10px 30px rgba(0,0,0,0.25);}
+       color: white; padding: 36px 40px; border-radius: 24px; margin-bottom: 24px;
+       box-shadow: 0 14px 40px rgba(0,0,0,0.35); position: relative; overflow: hidden;}
+.hero::after {content: ""; position: absolute; right: -70px; top: -90px; width: 280px; height: 280px;
+       border-radius: 50%; background: radial-gradient(circle, rgba(233,201,107,0.28), rgba(233,201,107,0));}
+.hero::before {content: ""; position: absolute; right: 120px; bottom: -120px; width: 220px; height: 220px;
+       border-radius: 50%; background: radial-gradient(circle, rgba(143,193,204,0.22), rgba(143,193,204,0));}
 .hero .badge {display: inline-block; background: rgba(201,162,67,0.18); color: #E9C96B;
        border: 1px solid rgba(201,162,67,0.45); padding: 4px 12px; border-radius: 999px;
        font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 12px;}
 .hero h1 {color: white; margin: 0; font-size: 2.4rem; font-weight: 700;}
 .hero p {color: #D7E3E7; margin: 8px 0 0 0; font-size: 1.05rem; line-height: 1.5;}
-.kpi {background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255,255,255,0.10); border-radius: 16px; padding: 18px 20px; min-height: 128px;}
+.kpi {background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.10); border-top: 3px solid var(--accent, #3E6F7C);
+      border-radius: 16px; padding: 18px 20px; min-height: 132px; box-shadow: 0 6px 18px rgba(0,0,0,0.18);}
+.kpi .value {color: var(--accent, #3E6F7C); filter: brightness(1.35);}
 .kpi .label {color: #9CA3AF; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em;}
 .kpi .value {font-size: 1.8rem; font-weight: 700; margin: 6px 0 4px 0; line-height: 1.15;}
 .kpi .note {color: #9CA3AF; font-size: 0.9rem;}
@@ -128,9 +154,10 @@ kpis = [
     (k3, "Test period starts", f"{test_start:%d %b %Y}", "last 20% of hours"),
     (k4, "Hardest hour to predict", f"{worst_hour:02d}:00", "largest average error"),
 ]
-for col, label, value, note in kpis:
+accents = [TEAL, GOLD, "#6B8E9B", "#D9825B"]
+for (col, label, value, note), accent in zip(kpis, accents):
     col.markdown(
-        f'<div class="kpi"><div class="label">{label}</div>'
+        f'<div class="kpi" style="--accent:{accent}"><div class="label">{label}</div>'
         f'<div class="value">{value}</div><div class="label">{note}</div></div>',
         unsafe_allow_html=True)
 
